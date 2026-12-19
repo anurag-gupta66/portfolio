@@ -235,3 +235,43 @@
     scroll-behavior: auto !important;
   }
 }
+
+/* Credentials: 3 Adobe cards, then 3 cards, then 2 wider cards */
+@utility cert-layout {
+  display: grid;
+  gap: 1.25rem;
+  @media (width >= 48rem) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  @media (width >= 48rem) and (width < 64rem) { & > :first-child, & > :last-child { grid-column: span 2; } }
+  @media (width >= 64rem) {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    & > * { grid-column: span 2; }
+    & > :nth-child(n + 7) { grid-column: span 3; }
+  }
+}
+@utility level-link {
+  display: inline-flex;
+  flex: 1 1 auto;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  border-radius: 9999px;
+  border: 1px solid var(--color-line);
+  background: var(--color-sand);
+  padding: 0.5rem 1rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--color-adobe-dark);
+  transition: background-color 0.25s, border-color 0.25s;
+  &:hover { background: var(--color-blush); border-color: #f5b3ab; }
+}
+
+/* Project screenshots */
+@utility shot {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: contain;
+  border-radius: 0.75rem;
+  border: 1px solid var(--color-line);
+  background: #fff;
+}
