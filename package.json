@@ -1,0 +1,14 @@
+{
+  "name": "anurag-gupta-portfolio",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Portfolio of Anurag Gupta, Adobe Analytics implementation specialist",
+  "scripts": {
+    "dev": "tailwindcss -i ./src/input.css -o ./assets/css/style.css --watch",
+    "build": "tailwindcss -i ./src/input.css -o ./assets/css/style.css --minify"
+  },
+  "devDependencies": {
+    "@tailwindcss/cli": "^4.1.0",
+    "tailwindcss": "^4.1.0"
+  }
+}
